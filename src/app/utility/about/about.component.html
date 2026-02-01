@@ -1,0 +1,57 @@
+<mat-toolbar color="accent">
+  <span class="title-center">O aplikaciji</span>
+</mat-toolbar>
+
+<div class="page">
+  <mat-card class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Aplikacija za upravljanje bioskopom</h1>
+        <p>
+          Ova aplikacija služi za pregled i administraciju podataka vezanih za bioskope, sale, filmove i rezervacije.
+          Kroz jednostavan interfejs na brz način se dodaju, menjaju ili brišu podaci i uvek se vidi trenutno stanje sistema.
+        </p>
+
+        <div class="badges">
+          <span class="badge">Bioskop</span>
+          <span class="badge">Sala</span>
+          <span class="badge">Film</span>
+          <span class="badge">Rezervacija</span>
+        </div>
+      </div>
+
+      <div class="hero-box">
+        <h3>Šta možeš da radiš?</h3>
+        <ul>
+          <li><mat-icon>movie</mat-icon> Upravljanje filmovima (CRUD)</li>
+          <li><mat-icon>weekend</mat-icon> Upravljanje salama i kapacitetom</li>
+          <li><mat-icon>location_city</mat-icon> Evidencija bioskopa i adresa</li>
+          <li><mat-icon>event_seat</mat-icon> Kreiranje i pregled rezervacija</li>
+        </ul>
+      </div>
+    </div>
+  </mat-card>
+
+  <div class="grid">
+    <mat-card class="info-card">
+      <h2>Pregled podataka</h2>
+      <p>
+        Tabele prikazuju podatke uz paginaciju i pretragu, tako da se brzo nalazi ono što je potrebno u datom trenutku.
+      </p>
+    </mat-card>
+
+    <mat-card class="info-card">
+      <h2>Brza administracija</h2>
+      <p>
+        Dodavanje, izmena i brisanje se rade kroz dijaloge, bez napuštanja stranice.
+      </p>
+    </mat-card>
+
+    <mat-card class="info-card">
+      <h2>Povezanost entiteta</h2>
+      <p>
+        Sale su povezane sa bioskopima, a rezervacije sa salama i filmovima. Sve je pregledno.
+      </p>
+    </mat-card>
+  </div>
+</div>

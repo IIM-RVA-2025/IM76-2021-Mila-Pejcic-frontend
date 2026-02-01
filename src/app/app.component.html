@@ -1,1 +1,76 @@
-<app-artikl></app-artikl>
+<mat-sidenav-container class="example-container">
+  <mat-sidenav
+    mode="over"
+    [fixedInViewport]="true"
+    opened
+    mode="side"
+  >
+    <mat-accordion>
+
+      <!-- HOME -->
+      <a mat-button style="text-align: center" routerLink="/home">
+        <mat-icon>home</mat-icon>
+      </a>
+
+      <!-- APLIKACIJA -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title> Aplikacija </mat-panel-title>
+          <mat-panel-description>
+            Aplikacija za upravljanje bioskopom
+          </mat-panel-description>
+        </mat-expansion-panel-header>
+
+        <mat-nav-list>
+          <a mat-raised-button routerLink="/bioskop">
+            Bioskop
+          </a>
+        </mat-nav-list>
+
+        <mat-nav-list>
+          <a mat-raised-button color="accent" routerLink="/sala">
+            Sala
+          </a>
+        </mat-nav-list>
+
+        <mat-nav-list>
+          <a mat-stroked-button color="primary" routerLink="/film">
+            Film
+          </a>
+        </mat-nav-list>
+
+        <mat-nav-list>
+          <a mat-stroked-button color="warn" routerLink="/rezervacija">
+            Rezervacija
+          </a>
+        </mat-nav-list>
+      </mat-expansion-panel>
+
+      <!-- INFORMACIJE -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title> Informacije </mat-panel-title>
+          <mat-panel-description>
+            Osnovne informacije o aplikaciji
+          </mat-panel-description>
+        </mat-expansion-panel-header>
+
+        <mat-nav-list>
+          <a mat-button routerLink="/about">O aplikaciji</a>
+        </mat-nav-list>
+
+        <mat-nav-list>
+          <a mat-button routerLink="/author">Autor</a>
+        </mat-nav-list>
+
+        <mat-nav-list>
+          <a mat-button routerLink="/home">Početna</a>
+        </mat-nav-list>
+      </mat-expansion-panel>
+
+    </mat-accordion>
+  </mat-sidenav>
+
+  <router-outlet></router-outlet>
+</mat-sidenav-container>
+

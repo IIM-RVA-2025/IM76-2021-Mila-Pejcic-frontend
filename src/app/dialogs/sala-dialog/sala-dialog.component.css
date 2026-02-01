@@ -1,0 +1,39 @@
+.container{
+  display: flex;
+  flex-direction: column;
+  max-width: 350px;
+  margin: 0 auto;
+  align-items: center;
+  padding: 32px;
+  gap: 16px;
+}
+
+form{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+h3{
+  text-align: center;
+}
+
+.form-field{
+  width: 100%;
+  font-size: 16px;
+}
+
+.mat-dialog-actions{
+  display: flex;
+  width: 90%;
+  justify-content: space-evenly;
+}
+
+.mat-dialog-actions button{
+  padding: 12px;
+  font-size: 16px;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+}

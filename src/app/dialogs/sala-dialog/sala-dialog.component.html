@@ -1,0 +1,76 @@
+<div class="container">
+  <h3 mat-dialog-title *ngIf="flag == 1">Dodavanje sale</h3>
+  <h3 mat-dialog-title *ngIf="flag == 2">Ažuriranje sale: {{data.id}}</h3>
+  <h3 mat-dialog-title *ngIf="flag == 3">Brisanje sale: {{data.id}}</h3>
+
+  <form class="mat-dialog-content" #formControl="ngForm">
+
+    <div class="form">
+      <mat-form-field class="form-field">
+        <input matInput type="number"
+               placeholder="Kapacitet"
+               name="kapacitet"
+               [disabled]="flag==3"
+               [(ngModel)]="data.kapacitet"
+               required />
+      </mat-form-field>
+    </div>
+
+    <div class="form">
+      <mat-form-field class="form-field">
+        <input matInput type="number"
+               placeholder="Broj redova"
+               name="brojRedova"
+               [disabled]="flag==3"
+               [(ngModel)]="data.brojRedova"
+               required />
+      </mat-form-field>
+    </div>
+
+    <div class="form">
+      <mat-select class="form-field"
+                  placeholder="Bioskop"
+                  name="bioskop"
+                  [disabled]="flag==3"
+                  [compareWith]="compareBioskop"
+                  [(ngModel)]="data.bioskop"
+                  required>
+        <mat-option *ngFor="let b of bioskopi" [value]="b">
+          {{ b.naziv }}
+        </mat-option>
+      </mat-select>
+    </div>
+
+  </form>
+
+  <div class="form-field mat-dialog-actions">
+    <button mat-raised-button color="accent"
+            *ngIf="flag == 1"
+            type="submit"
+            mat-dialog-close="1"
+            [disabled]="!formControl.valid"
+            (click)="add()">
+      Sačuvaj
+    </button>
+
+    <button mat-raised-button color="accent"
+            *ngIf="flag == 2"
+            type="submit"
+            mat-dialog-close="1"
+            [disabled]="!formControl.valid"
+            (click)="update()">
+      Modifikuj
+    </button>
+
+    <button mat-raised-button color="accent"
+            *ngIf="flag == 3"
+            mat-dialog-close="1"
+            (click)="delete()">
+      Obriši
+    </button>
+
+    <button mat-raised-button color="warn" (click)="cancel()">
+      Poništi
+    </button>
+  </div>
+</div>

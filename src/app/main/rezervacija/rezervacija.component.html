@@ -1,0 +1,89 @@
+<mat-toolbar color="accent">
+  <span class="title-center">Rezervacija</span>
+</mat-toolbar>
+
+<div class="container mat-elevation-z8">
+
+  <div class="filter-field">
+    <mat-form-field subscriptSizing="dynamic">
+      <input matInput placeholder="Pretraži..." name="filterField" (keyup)="applyFilter($event)" />
+    </mat-form-field>
+  </div>
+
+  <mat-table matSort [dataSource]="dataSource" class="mat-cell">
+
+    <!-- ID -->
+    <ng-container matColumnDef="id">
+      <mat-header-cell mat-sort-header *matHeaderCellDef> ID </mat-header-cell>
+      <mat-cell *matCellDef="let row"> {{row.id}} </mat-cell>
+    </ng-container>
+
+    <!-- Broj osoba -->
+    <ng-container matColumnDef="brojOsoba">
+      <mat-header-cell mat-sort-header *matHeaderCellDef> Broj osoba </mat-header-cell>
+      <mat-cell *matCellDef="let row"> {{row.brojOsoba}} </mat-cell>
+    </ng-container>
+
+    <!-- Cena karte -->
+    <ng-container matColumnDef="cenaKarte">
+      <mat-header-cell mat-sort-header *matHeaderCellDef> Cena karte </mat-header-cell>
+      <mat-cell *matCellDef="let row"> {{row.cenaKarte}} </mat-cell>
+    </ng-container>
+
+    <!-- Datum -->
+    <ng-container matColumnDef="datum">
+      <mat-header-cell mat-sort-header *matHeaderCellDef> Datum </mat-header-cell>
+      <mat-cell *matCellDef="let row"> {{ row.datum | date:'dd.MM.yyyy HH:mm' }}
+ </mat-cell>
+    </ng-container>
+
+    <!-- Plaćeno -->
+    <ng-container matColumnDef="placeno">
+      <mat-header-cell mat-sort-header *matHeaderCellDef> Plaćeno </mat-header-cell>
+      <mat-cell *matCellDef="let row">
+        {{ row.placeno ? 'DA' : 'NE' }}
+      </mat-cell>
+    </ng-container>
+
+    <!-- Sala -->
+    <ng-container matColumnDef="sala">
+      <mat-header-cell mat-sort-header *matHeaderCellDef> Sala </mat-header-cell>
+      <mat-cell *matCellDef="let row">
+        {{ row.sala?.id }}
+      </mat-cell>
+    </ng-container>
+
+    <!-- Film -->
+    <ng-container matColumnDef="film">
+      <mat-header-cell mat-sort-header *matHeaderCellDef> Film </mat-header-cell>
+      <mat-cell *matCellDef="let row">
+        {{ row.film?.naziv }}
+      </mat-cell>
+    </ng-container>
+
+    <!-- Actions -->
+    <ng-container matColumnDef="actions">
+      <mat-header-cell *matHeaderCellDef>
+        <button mat-icon-button color="accent" (click)="openDialog(1)">
+          <mat-icon>add</mat-icon>
+        </button>
+      </mat-header-cell>
+
+      <mat-cell *matCellDef="let row">
+        <button mat-icon-button color="accent" (click)="openDialog(2, row)">
+          <mat-icon>edit</mat-icon>
+        </button>
+
+        <button mat-icon-button color="accent" (click)="openDialog(3, row)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-cell>
+    </ng-container>
+
+    <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+    <mat-row style="cursor: pointer;" *matRowDef="let row; columns: displayedColumns"></mat-row>
+
+  </mat-table>
+
+  <mat-paginator [length]="20" [pageSize]="5" [pageSizeOptions]="[3,6,9,12]"></mat-paginator>
+</div>

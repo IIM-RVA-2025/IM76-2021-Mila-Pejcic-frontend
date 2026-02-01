@@ -1,0 +1,7 @@
+<mat-form-field appearance="outline" style="width:100%">
+  <mat-label>Datum i vreme</mat-label>
+  <input matInput type="datetime-local"
+         [(ngModel)]="data.datum"
+         [disabled]="flag===3"
+         required>
+</mat-form-field>

@@ -1,0 +1,51 @@
+<h2 mat-dialog-title *ngIf="flag===1">Dodaj film</h2>
+<h2 mat-dialog-title *ngIf="flag===2">Izmeni film</h2>
+<h2 mat-dialog-title *ngIf="flag===3">Obriši film</h2>
+
+<div mat-dialog-content>
+  <mat-form-field appearance="outline" style="width:100%">
+    <mat-label>Naziv</mat-label>
+    <input matInput [(ngModel)]="data.naziv" [disabled]="flag===3">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width:100%">
+    <mat-label>Žanr</mat-label>
+    <input matInput [(ngModel)]="data.zanr" [disabled]="flag===3">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width:100%">
+    <mat-label>Trajanje (min)</mat-label>
+    <input matInput type="number" [(ngModel)]="data.trajanje" [disabled]="flag===3">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width:100%">
+    <mat-label>Recenzija (1-10)</mat-label>
+    <input matInput type="number" [(ngModel)]="data.recenzija" [disabled]="flag===3">
+  </mat-form-field>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Otkaži</button>
+
+  <!-- ADD -->
+  <button mat-raised-button color="primary"
+          *ngIf="flag===1"
+          (click)="add()">
+    Dodaj
+  </button>
+
+  <!-- UPDATE -->
+  <button mat-raised-button color="accent"
+          *ngIf="flag===2"
+          (click)="update()">
+    Sačuvaj izmene
+  </button>
+
+  <!-- DELETE -->
+  <button mat-raised-button color="warn"
+          *ngIf="flag===3"
+          (click)="delete()">
+    Obriši
+  </button>
+</div>
+

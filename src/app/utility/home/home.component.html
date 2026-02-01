@@ -1,0 +1,86 @@
+
+<mat-toolbar color="accent">
+  <span class="title-center">Početna</span>
+</mat-toolbar>
+
+<div class="page">
+  <mat-card class="welcome">
+    <h1>Dobrodošao/la 👋</h1>
+    <p>
+      Ovde možeš brzo da pristupiš svim modulima aplikacije za upravljanje bioskopom.
+      Izaberi sekciju koju želiš da pregledaš ili menjaš.
+    </p>
+  </mat-card>
+
+  <div class="grid">
+    <mat-card class="tile">
+      <mat-icon class="icon">location_city</mat-icon>
+      <h2>Bioskop</h2>
+      <p>Pregled i upravljanje bioskopima (naziv, adresa).</p>
+      <a routerLink="/bioskop" class="link">Otvori →</a>
+    </mat-card>
+
+    <mat-card class="tile">
+      <mat-icon class="icon">weekend</mat-icon>
+      <h2>Sala</h2>
+      <p>Kapacitet, broj redova i povezivanje sa bioskopom.</p>
+      <a routerLink="/sala" class="link">Otvori →</a>
+    </mat-card>
+
+    <mat-card class="tile">
+      <mat-icon class="icon">movie</mat-icon>
+      <h2>Film</h2>
+      <p>Naziv, žanr, trajanje i ocena/recenzija.</p>
+      <a routerLink="/film" class="link">Otvori →</a>
+    </mat-card>
+
+    <mat-card class="tile">
+      <mat-icon class="icon">event_seat</mat-icon>
+      <h2>Rezervacija</h2>
+      <p>Rezervisanje mesta: film + sala + datum + broj osoba.</p>
+      <a routerLink="/rezervacija" class="link">Otvori →</a>
+    </mat-card>
+  </div>
+
+  <mat-card class="info-card">
+  <div class="info-header">
+    <h3 class="info-title">Brzi vodič</h3>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-item">
+      <mat-icon class="info-icon">add</mat-icon>
+      <div>
+        <b>Dodavanje</b>
+        <p>Klikni plus da dodaš novi zapis.</p>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <mat-icon class="info-icon">edit</mat-icon>
+      <div>
+        <b>Izmena</b>
+        <p>Uredi postojeće podatke jednim klikom.</p>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <mat-icon class="info-icon">delete</mat-icon>
+      <div>
+        <b>Brisanje</b>
+        <p>Obriši zapis ako više nije potreban.</p>
+      </div>
+    </div>
+
+    <div class="info-item">
+      <mat-icon class="info-icon">search</mat-icon>
+      <div>
+        <b>Pretraga</b>
+        <p>Koristi pretragu za brže snalaženje.</p>
+      </div>
+    </div>
+  </div>
+</mat-card>
+
+
+</div>
