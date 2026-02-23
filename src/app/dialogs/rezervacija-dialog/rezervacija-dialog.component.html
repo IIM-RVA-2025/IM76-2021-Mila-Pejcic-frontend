@@ -1,7 +1,59 @@
-<mat-form-field appearance="outline" style="width:100%">
-  <mat-label>Datum i vreme</mat-label>
-  <input matInput type="datetime-local"
-         [(ngModel)]="data.datum"
-         [disabled]="flag===3"
-         required>
-</mat-form-field>
+<h2 mat-dialog-title *ngIf="flag===1">Dodaj rezervaciju</h2>
+<h2 mat-dialog-title *ngIf="flag===2">Izmeni rezervaciju</h2>
+<h2 mat-dialog-title *ngIf="flag===3">Obriši rezervaciju</h2>
+
+<div mat-dialog-content>
+  <mat-form-field appearance="outline" style="width:100%">
+    <mat-label>Broj osoba</mat-label>
+    <input matInput type="number" [(ngModel)]="data.brojOsoba" [disabled]="flag===3">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width:100%">
+    <mat-label>Cena karte</mat-label>
+    <input matInput type="number" [(ngModel)]="data.cenaKarte" [disabled]="flag===3">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width:100%">
+    <mat-label>Plaćeno</mat-label>
+    <mat-select [(ngModel)]="data.placeno" [disabled]="flag===3">
+      <mat-option [value]="true">DA</mat-option>
+      <mat-option [value]="false">NE</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width:100%">
+    <mat-label>Sala</mat-label>
+   <mat-select [(ngModel)]="data.sala" [disabled]="flag===3"
+            [compareWith]="compareById">
+  <mat-option *ngFor="let s of sale" [value]="s">
+    {{s.id}} (kapacitet: {{s.kapacitet}})
+  </mat-option>
+</mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width:100%">
+    <mat-label>Film</mat-label>
+    <mat-select [(ngModel)]="data.film" [disabled]="flag===3">
+      <mat-option *ngFor="let f of filmovi" [value]="f">
+        {{f.naziv}}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width:100%">
+    <mat-label>Datum</mat-label>
+    <input matInput [matDatepicker]="picker" [(ngModel)]="data.datum" [disabled]="flag===3">
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-datepicker #picker></mat-datepicker>
+  </mat-form-field>
+</div>
+
+<div mat-dialog-actions align="end">
+  
+
+  <button mat-raised-button color="primary" *ngIf="flag===1" (click)="confirm()">Dodaj</button>
+<button mat-raised-button color="accent"  *ngIf="flag===2" (click)="confirm()">Sačuvaj izmene</button>
+<button mat-raised-button color="warn"    *ngIf="flag===3" (click)="confirm()">Obriši</button>
+<button mat-button (click)="cancel()">Otkaži</button>
+
+</div>
